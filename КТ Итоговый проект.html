@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Фотогалерея с различными позиционированиями</title>
+    <style>
+        /* Основные стили */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #ffffff;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Фиксированное меню */
+        .fixed-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: #000000;
+            color: rgb(255, 255, 255);
+            padding: 15px 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .menu-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 25px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #000000;
+        }
+
+        /* Липкий заголовок */
+        .sticky-header {
+            position: sticky;
+            top: 60px;
+            /* Учитываем высоту фиксированного меню */
+            background-color: #000000;
+            color: rgb(217, 238, 33);
+            padding: 20px 0;
+            text-align: center;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .sticky-header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        .sticky-header p {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Основной контент */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        /* Блоки с абсолютным позиционированием */
+        .absolute-section {
+            position: relative;
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .absolute-section h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #525c63;
+        }
+
+        .absolute-block {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            background-color: #e74c3c;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .block-1 {
+            top: 20px;
+            right: 20px;
+            background-color: #e74c3c;
+        }
+
+        .block-2 {
+            bottom: 20px;
+            left: 20px;
+            background-color: #2ecc71;
+        }
+
+        .block-3 {
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: #f39c12;
+        }
+
+        /* Галерея с CSS Grid */
+        .gallery-section {
+            margin-bottom: 40px;
+        }
+
+        .gallery-section h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #3498db;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .photo-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .photo-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 15px;
+        }
+
+        .card-content h3 {
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+
+        .card-content p {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+
+        /* Центрирование с Flexbox */
+        .centered-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .centered-section h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #3498db;
+        }
+
+        .flex-center {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 200px;
+            background-color: #ecf0f1;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .centered-content {
+            text-align: center;
+            padding: 20px;
+            background-color: #1423ff;
+            color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Футер */
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Фиксированное меню -->
+    <nav class="fixed-menu">
+        <div class="menu-container">
+            <div class="logo">Моя Фотогалерея</div>
+            <ul class="nav-links">
+                <li><a href="#">Главная</a></li>
+                <li><a href="#">Галерея</a></li>
+                <li><a href="#">О нас</a></li>
+                <li><a href="#">Контакты</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Липкий заголовок -->
+    <header class="sticky-header">
+        <h1>Добро пожаловать в мою фотогалерею</h1>
+        <p>Исследуйте удивительные фотографии о всех фильмах мира и узнайте о различных техниках позиционирования в CSS</p>
+    </header>
+
+    <!-- Основной контент -->
+    <div class="container">
+        <!-- Секция с абсолютным позиционированием -->
+        <section class="absolute-section">
+            <h2>Абсолютное позиционирование</h2>
+            <p>В этом блоке демонстрируется использование position: absolute. Элементы с абсолютным позиционированием
+                располагаются относительно ближайшего позиционированного предка (с position: relative, absolute, fixed
+                или sticky).</p>
+        </section>
+
+        <!-- Галерея с CSS Grid -->
+        <section class="gallery-section">
+            <h2>Галерея фотографий (CSS Grid)</h2>
+            <div class="gallery">
+                <div class="photo-card">
+                    <img src="c:\Users\Designer 309\Downloads\d9252d7f73fd1ec4cefc02bc4820633d.jpg" alt="Природа">
+                    <div class="card-content">
+                        <h3> Lamborghini Aventador.</h3>
+                        <p>Lamborghini Aventador — это среднемоторный спортивный автомобиль, выпускавшийся итальянским производителем Lamborghini с 2011 по 2022 год. Это флагманская модель компании, которая сменила Murciélago. </p>
+                    </div>
+                </div>
+                <div class="photo-card">
+                    <img src="c:\Users\Designer 309\Downloads\efd405eb8e0f7c52b91cc672059ea2f2.jpg" alt="Город">
+                    <div class="card-content">
+                        <h3>Koenigsegg CCX</h3>
+                        <p>"Koenigsegg CCX — это суперкар, выпускавшийся шведским производителем Koenigsegg Automotive с 2006 по 2010 год. Первым Koenigsegg, разработанным с учетом требований американского рынка. </p>
+                    </div>
+                </div>
+                <div class="photo-card">
+                    <img src="c:\Users\Designer 309\Downloads\i (57).webp" alt="Портрет">
+                    <div class="card-content">
+                        <h3> BMw M8 </h3>
+                        <p> Концепт выглядит как высокопроизводительный автомобиль, ориентированный на скорость и аэродинамическую эффективность. Его дизайн сочетает в себе узнаваемые элементы BMW с инновационными и футуристичными решениями. </p>
+                    </div>
+                </div>
+                <div class="photo-card">
+                    <img src="c:\Users\Designer 309\Downloads\791ccdfafa4b3e57ae8505b537ff902f.jpg" alt="Животные">
+                    <div class="card-content">
+                        <h3>Chevrolet Camaro</h3>
+                        <p>Chevrolet Camaro пятого поколения (2010-2015) – это современный маслкар, который был представлен как возрождение легендарной модели. Chevrolet Camaro V (2010-2015) имел ретро-стиль, современные технологии и мощные двигатели. Он стал популярным выбором для любителей маслкаров, сочетая в себе классический дизайн и современные характеристики. </p>
+                    </div>
+                </div>
+                <div class="photo-card">
+                    <img src="c:\Users\Designer 309\Downloads\i (56).webp" alt="Путешествия">
+                    <div class="card-content">
+                        <h3>Bugatti Chiron</h3>
+                        <p>Bugatti Chiron — это среднемоторный полноприводный суперкар, разработанный и произведенный французским автомобильным производителем Bugatti Automobiles S.A.S. Это преемник Bugatti Veyron. </p>
+                    </div>
+                </div>
+                <div class="photo-card">
+                    <img src="c:\Users\Designer 309\Downloads\28ffa09188ce92e9a9ba09f2a59e8aa6.jpg" alt="Еда">
+                    <div class="card-content">
+                        <h3>Ford Mustang </h3>
+                        <p>Перед нами современный мускул кар, демонстрирующий агрессивный и спортивный дизайн. Это модифицированный Ford Shelby GT500, вероятно, 2015-2023 модельного года. Автомобиль буквально кричит о мощности и скорости, что характерно для машин, разработанных Ford Performance и Shelby American.</p>
+                    </div>
+                </div>
+            <div class="photo-card">
+                    <img src="c:\Users\Designer 309\Downloads\blue-porsche-911-with-license-plate-front_915071-1980.avif" alt="Еда">
+                    <div class="card-content">
+                        <h3>Porsche</h3>
+                        <p>Porsche 911, представленный в элегантном синем цвете. Он сочетает в себе классические черты 911 с современными элементами дизайна, создавая образ мощности, элегантности и спортивности. </p>
+                    </div>
+                    </div>
+                 </section>
+
+        <!-- Центрирование с Flexbox -->
+        <section class="centered-section">
+            <h2>Центрирование с Flexbox</h2>
+            <p>Flexbox - мощный инструмент для создания гибких макетов. С его помощью можно легко центрировать элементы
+                как по горизонтали, так и по вертикали.</p>
+            <div class="flex-center">
+                <div class="centered-content">
+                    <h3>Центрированный элемент</h3>
+                    <p>Этот блок идеально отцентрован с помощью Flexbox</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Футер -->
+    <footer>
+        <p>© 2025 Моя Галерея. Автор: Аликберов.И.Х Номер телефона 89889236279</p>
+    </footer>
+</body>
+
+</html>
